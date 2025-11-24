@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Histoire de l'habitation Gradis & du Centre Culturel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #fdf7e6 0, #e7ddc4 40%, #d4c6aa 100%);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 12px;
+    }
+
+    .viewer-container {
+      background: #fffdf6;
+      max-width: 960px;
+      width: 100%;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(107, 114, 128, 0.25);
+    }
+
+    header {
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid #e5e7eb;
+      background: linear-gradient(135deg, #fdf6e3, #f3ead2);
+    }
+
+    .title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1f2933;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    .slide-wrapper {
+      flex: 1;
+      padding: 20px 22px 14px;
+      overflow-y: auto;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .slide h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #1f2937;
+    }
+
+    .slide h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 10px 0 6px;
+      color: #374151;
+    }
+
+    .slide p {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #374151;
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+
+    .slide p + p {
+      margin-top: 4px;
+    }
+
+    .slide ul {
+      margin-left: 18px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: #374151;
+    }
+
+    .slide ul li {
+      margin-bottom: 4px;
+    }
+
+    .controls {
+      border-top: 1px solid #e5e7eb;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f9fafb;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 8px 16px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #4f46e5;
+      color: white;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.35);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn.secondary {
+      background: #e5e7eb;
+      color: #111827;
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(79, 70, 229, 0.45);
+      background: #4338ca;
+    }
+
+    .btn.secondary:hover:not(:disabled) {
+      background: #d1d5db;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .indicator {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .viewer-container {
+        border-radius: 14px;
+      }
+      header {
+        padding: 12px 14px 10px;
+      }
+      .slide-wrapper {
+        padding: 14px 14px 10px;
+      }
+      .slide h2 {
+        font-size: 1.05rem;
+      }
+      .slide p {
+        font-size: 0.9rem;
+      }
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .indicator {
+        text-align: center;
+      }
+      .btn {
+        justify-content: center;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewer-container">
+    <header>
+      <div class="title">Histoire de l'habitation Gradis & du Centre Culturel Antoine Tangamen</div>
+      <div class="subtitle">Diaporama de médiation pour les visiteurs</div>
+    </header>
+
+    <div class="slide-wrapper">
+      <!-- SLIDE 1 -->
+      <section class="slide active">
+        <h2>Introduction – Conquête et colonisation</h2>
+        <p>
+          Le 1er septembre 1635, Pierre Belain d’Esnambuc, marin, flibustier et colon français, débarque en Martinique avec une centaine de ses compagnons.
+          Il s’installe sur un territoire qui est aujourd’hui la ville de Saint-Pierre.
+        </p>
+        <p>
+          La même année, il obtient de Richelieu la création de la <em>Compagnie des îles d’Amérique</em> et fonde le Fort Saint-Pierre pour le compte de la couronne de France.
+          La Martinique devient alors une terre française administrée et exploitée par une compagnie de commerce.
+        </p>
+      </section>
+
+      <!-- SLIDE 2 -->
+      <section class="slide">
+        <h2>La disparition des Caraïbes et la traite</h2>
+        <p>
+          Les Caraïbes, population autochtone de l’île, refusent d’être réduits en esclavage sur une terre qu’ils occupaient déjà.
+          En 1658, ils sont massacrés et définitivement chassés de la Martinique.
+        </p>
+        <p>
+          Les Français s’implantent davantage et s’appuient sur la couronne pour autoriser la traite des esclaves en provenance d’Afrique.
+          La société coloniale martiniquaise se structure alors autour de l’esclavage et de l’exploitation agricole.
+        </p>
+      </section>
+
+      <!-- SLIDE 3 -->
+      <section class="slide">
+        <h2>L’essor de l’industrie sucrière et Basse-Pointe</h2>
+        <p>
+          L’industrie sucrière se développe rapidement : le nombre de sucreries passe de 119 en 1671 à 456 en 1742.
+          Pendant deux siècles, la canne à sucre est la grande culture d’exportation de la Martinique.
+        </p>
+        <p>
+          Basse-Pointe fut l’un des derniers bastions du peuplement caraïbe avant de devenir l’un des fiefs les plus prospères de la colonisation.
+          Au début du XVIII<sup>e</sup> siècle, la commune compte plus de dix habitations sucrières, dont Pécoul, Leyritz, Eyma, Hackaert, Moulin l’Étang, Chalvet et Gradis.
+        </p>
+      </section>
+
+      <!-- SLIDE 4 -->
+      <section class="slide">
+        <h2>Habitation Gradis – Des Prunes aux Gradis</h2>
+        <p>
+          En 1713, l’habitation appartient en partie à Michel Leyritz, secrétaire du roi et contrôleur de la chancellerie au parlement de Bordeaux,
+          et à Mathieu de Prunes du Vivier, conseiller au même parlement. Elle porte alors le nom d’<em>Habitation Prune</em>.
+        </p>
+        <p>
+          En 1727, l’Habitation Prune commerce avec Messieurs Eyma et Mendès, négociants banquiers de Saint-Pierre et représentants de la famille Gradis de Bordeaux.
+          Endettée, la famille Prunes Duvivier vend finalement la propriété à la maison Gradis en deux temps, les 23 juillet 1773 et 11 avril 1775,
+          pour un total d’environ 611&nbsp;000 livres tournois (près de 6,9 millions d’euros actuels).
+        </p>
+      </section>
+
+      <!-- SLIDE 5 -->
+      <section class="slide">
+        <h2>La famille Gradis – Une maison de commerce</h2>
+        <p>
+          La famille Gradis est une famille juive sépharade originaire du Portugal, installée à Bordeaux en 1495 sous le règne de Charles VIII.
+          En 1685, année de la révocation de l’édit de Nantes, Diego Gradis fonde à Bordeaux une maison de commerce qui deviendra la <em>Maison Gradis et Fils</em>.
+        </p>
+        <p>
+          Son fils David I<sup>er</sup> donne un essor décisif à la maison de commerce en se lançant dans le commerce des vins, eaux-de-vie, toiles peintes et autres marchandises,
+          puis en se spécialisant dans le commerce colonial (Martinique, Saint-Domingue, etc.).
+        </p>
+      </section>
+
+      <!-- SLIDE 6 -->
+      <section class="slide">
+        <h2>Dérogations, lettres patentes et commerce transatlantique</h2>
+        <p>
+          Le Code Noir interdisait théoriquement aux juifs de posséder terres et esclaves dans les colonies.
+          Pourtant, la maison Gradis obtient des dérogations grâce aux <em>Lettres patentes</em> accordées aux juifs portugais de Bordeaux par Henri II,
+          ainsi qu’à l’autorisation du ministre Maurepas.
+        </p>
+        <p>
+          En 1711, David I<sup>er</sup> Gradis acquiert à Bristol le navire <em>Le Tigre</em>, premier d’une longue série.
+          Il développe un vaste réseau commercial en France, Angleterre, Pays-Bas et Allemagne.
+          Dès 1717, il envoie des navires vers la Martinique et Saint-Domingue, avant de se consacrer pleinement au commerce colonial.
+        </p>
+      </section>
+
+      <!-- SLIDE 7 -->
+      <section class="slide">
+        <h2>Crises, guerres et gestion de l’habitation</h2>
+        <p>
+          La Maison Gradis traverse de nombreuses crises : Révolution française et confiscations (1788-1799),
+          première occupation anglaise de la Martinique (1794-1802), Empire et guerres successives (1804-1816).
+          Les produits de l’habitation n’arrivent plus en France.
+        </p>
+        <p>
+          Moïse II Gradis est envoyé sur place en 1801. Il y expulse l’administrateur Pourcin, reprend la gestion de l’habitation de Basse-Pointe
+          et la redresse jusqu’à sa mort en 1825, atteignant un niveau de prospérité qui ne sera plus dépassé.
+        </p>
+      </section>
+
+      <!-- SLIDE 8 -->
+      <section class="slide">
+        <h2>Abolition, immigration indienne et transformations</h2>
+        <p>
+          Après l’abolition de la traite (1815) puis de l’esclavage (1848), les colons se tournent vers l’Asie (Inde, Chine)
+          et l’Afrique (Congo) pour recruter une nouvelle main-d’œuvre. C’est le début de l’immigration indienne en Martinique,
+          notamment à Basse-Pointe.
+        </p>
+        <p>
+          En 1848, la Deuxième République indemnise les anciens propriétaires d’esclaves&nbsp;: Benjamin III Gradis reçoit un dédommagement
+          pour l’affranchissement de ses esclaves. Le transport du sucre se poursuit sur les navires de la Maison Gradis jusqu’en 1876.
+        </p>
+      </section>
+
+      <!-- SLIDE 9 -->
+      <section class="slide">
+        <h2>Industrialisation et usine de Basse-Pointe</h2>
+        <p>
+          Sur l’initiative d’Henri I<sup>er</sup> Gradis, une société est créée en 1888&nbsp;: la <em>Société anonyme des sucreries de l’usine de Basse-Pointe</em>,
+          qui réunit la famille Gradis, des propriétaires d’habitations voisines, William Lawless (consul britannique) et la famille Ariès.
+        </p>
+        <p>
+          La construction de l’usine commence en 1889 et elle est mise en marche en 1891.
+          Elle devient le poumon économique de Basse-Pointe. En 1921, Victor Depaz en devient l’administrateur puis le propriétaire.
+          L’usine fonctionne grâce à la bagasse (résidu de canne) et à l’eau acheminée par un canal.
+        </p>
+      </section>
+
+      <!-- SLIDE 10 -->
+      <section class="slide">
+        <h2>Du sucre à la banane, luttes et mutations</h2>
+        <p>
+          La canne est transportée par un chemin de fer reliant l’habitation Eyma à l’usine,
+          avec un pont enjambant la rivière de Basse-Pointe. Le sucre est ensuite chargé sur des bateaux au mouillage grâce à un câble,
+          puis via un embarcadère.
+        </p>
+        <p>
+          Après la Seconde Guerre mondiale, Basse-Pointe devient un centre névralgique de la lutte ouvrière en Martinique,
+          connaissant grèves et affrontements liés à la crise de l’industrie sucrière.
+          L’habitation Gradis ferme en 1963. Aujourd’hui, la canne a laissé la place à la banane qui couvre près de la moitié des surfaces agricoles de la commune.
+        </p>
+      </section>
+
+      <!-- SLIDE 11 -->
+      <section class="slide">
+        <h2>Le Centre Culturel Antoine Tangamen</h2>
+        <p>
+          Depuis 2003, certaines parties du site figurent à l’inventaire général du patrimoine culturel
+          (maison de maître, ancienne usine, temple hindou). En 2015, l’habitation Gradis devient propriété du Conseil régional,
+          puis de la Collectivité Territoriale de Martinique.
+        </p>
+        <p>
+          Le site est transformé en Centre Culturel du Grand Nord, installé dans l’ancienne maison de maître,
+          avec pour objectif l’apprentissage de l’art, du théâtre, de la musique et de la gastronomie.
+          Des travaux de rénovation sont lancés dès 2015 et, le 7 août 2020, le lieu reçoit la dénomination officielle de
+          « Centre Culturel Antoine Tangamen dit Zwazo ».
+        </p>
+      </section>
+
+      <!-- SLIDE 12 -->
+      <section class="slide">
+        <h2>Antoine Tangamen – Mémoire indo-martiniquaise</h2>
+        <p>
+          Basile Antoine Tangamen, dit « Zwazo », est l’une des grandes figures des descendants d’Indiens en Martinique.
+          Prêtre hindou (<em>Vatialou</em>), il est dépositaire de la mémoire collective indo-martiniquaise.
+        </p>
+        <p>
+          Il officie durant des décennies dans les cérémonies hindoues locales, parle le tamoul et contribue à la conservation
+          et à la transmission des rites et des chants venus de l’Inde. Il devient un informateur précieux pour les ethnologues
+          travaillant sur l’empreinte indienne en Martinique. Il décède dans sa case de Gradis, le 22 avril 1992, à l’âge de 90 ans.
+        </p>
+      </section>
+    </div>
+
+    <div class="controls">
+      <button id="prev-btn" class="btn secondary">◀ Précédent</button>
+      <div class="indicator" id="indicator">Diapositive 1 / 12</div>
+      <button id="next-btn" class="btn">Suivant ▶</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const indicator = document.getElementById("indicator");
+
+    let currentIndex = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === index);
+      });
+      indicator.textContent = `Diapositive ${index + 1} / ${slides.length}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        showSlide(currentIndex);
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < slides.length - 1) {
+        currentIndex++;
+        showSlide(currentIndex);
+      }
+    });
+
+    // Navigation clavier (pour ordinateur)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") nextBtn.click();
+      if (e.key === "ArrowLeft") prevBtn.click();
+    });
+
+    showSlide(currentIndex);
+  </script>
+</body>
+</html>
